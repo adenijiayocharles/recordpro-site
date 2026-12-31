@@ -3,13 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RecordPro: database IDE for PostgreSQL, MySQL, SQLite, MongoDB and Redis</title>
-  <meta name="description" content="A free, open-source desktop database IDE for macOS. SQL editor, data grid, schema tools, MongoDB documents and Redis keys.">
+  <title>RecordPro: free database IDE for Mac and Windows</title>
+  <meta name="description" content="Free, open-source database IDE for macOS and Windows. Query and edit PostgreSQL, MySQL, SQLite, MongoDB and Redis, with SSL and SSH tunnels.">
+  <link rel="canonical" href="https://recordpro.app/">
   <meta name="theme-color" content="#0b0d11">
-  <meta property="og:title" content="RecordPro, an open-source database IDE">
-  <meta property="og:description" content="PostgreSQL, MySQL, SQLite, MongoDB and Redis in one macOS app.">
-  <meta property="og:image" content="img/table.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RecordPro">
+  <meta property="og:url" content="https://recordpro.app/">
+  <meta property="og:title" content="RecordPro: free database IDE for Mac and Windows">
+  <meta property="og:description" content="Free, open-source database IDE for macOS and Windows. Query and edit PostgreSQL, MySQL, SQLite, MongoDB and Redis, with SSL and SSH tunnels.">
+  <meta property="og:image" content="https://recordpro.app/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RecordPro showing the orders table of a sample shop database">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://recordpro.app/#website","name":"RecordPro","url":"https://recordpro.app/"},{"@type":"SoftwareApplication","name":"RecordPro","url":"https://recordpro.app/","description":"Free, open-source database IDE for macOS and Windows. Query and edit PostgreSQL, MySQL, SQLite, MongoDB and Redis, with SSL and SSH tunnels.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 11 or later, Windows (64-bit)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/adenijiayocharles/recordpro/releases/latest","license":"https://github.com/adenijiayocharles/recordpro/blob/main/LICENSE","image":"https://recordpro.app/img/share.png","screenshot":"https://recordpro.app/img/table.webp","sameAs":["https://github.com/adenijiayocharles/recordpro"]}]}</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,19 +34,20 @@
         <li><a href="#download">Download</a></li>
         <li><a href="https://github.com/adenijiayocharles/recordpro">GitHub</a></li>
       </ul>
-      <a class="btn" href="https://github.com/adenijiayocharles/recordpro/releases/latest">Download</a>
+      <a class="btn" data-download="main" href="https://github.com/adenijiayocharles/recordpro/releases/latest">Download</a>
     </div>
   </nav>
 
   <main id="main">
     <div class="hero wrap">
-      <h1>An open-source database IDE for macOS</h1>
+      <h1>An open-source database IDE for <span data-mac="macOS" data-win="Windows">macOS and Windows</span></h1>
       <p>Query, browse and edit PostgreSQL, MySQL, SQLite, MongoDB and Redis from one window.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/adenijiayocharles/recordpro/releases/latest">Download for macOS</a>
+        <a class="btn primary" data-download="main" href="https://github.com/adenijiayocharles/recordpro/releases/latest">Download</a>
         <a class="btn" href="https://github.com/adenijiayocharles/recordpro">View on GitHub</a>
       </div>
-      <p class="note">v0.1.9 · Apache-2.0 · macOS 11+ · Apple Silicon and Intel</p>
+      <p class="note"><span data-version>v0.1.9</span> · Apache-2.0 · <span data-mac="macOS 11+ · Apple Silicon and Intel" data-win="Windows · 64-bit">macOS 11+ and 64-bit Windows</span></p>
+      <p class="note" data-download-note hidden></p>
       <div class="tabs" role="tablist" aria-label="App views">
         <button type="button" role="tab" id="t-grid" aria-controls="p-grid">Data grid</button>
         <button type="button" role="tab" id="t-sql" aria-controls="p-sql">SQL editor</button>
@@ -82,10 +94,10 @@
         <ul class="grid">
           <li><h3>Review before apply</h3><p>Edits, inserts, deletes and structure changes show their SQL first.</p></li>
           <li><h3>Guarded production</h3><p>Mark a data source read-only or production so nothing changes by accident.</p></li>
-          <li><h3>Passwords in Keychain</h3><p>Saved passwords go to the macOS Keychain, never into a settings file.</p></li>
+          <li><h3 data-mac="Passwords in Keychain" data-win="Passwords in Credential Manager">Passwords stored safely</h3><p data-mac="Saved passwords go to the macOS Keychain, never into a settings file." data-win="Saved passwords go to Windows Credential Manager, never into a settings file.">Saved passwords go to the macOS Keychain or Windows Credential Manager, never into a settings file.</p></li>
           <li><h3>Import and export</h3><p>CSV import with column mapping. Export to CSV, TSV, JSON, SQL or Markdown.</p></li>
           <li><h3>Bring your connections</h3><p>From DataGrip, DBeaver, TablePlus, pgAdmin or Beekeeper Studio. Passwords are not read.</p></li>
-          <li><h3>Query history</h3><p>Every statement you ran, kept on your Mac and ready to run again.</p></li>
+          <li><h3>Query history</h3><p>Every statement you ran, kept on your computer and ready to run again.</p></li>
         </ul>
       </div>
     </section>
@@ -94,8 +106,8 @@
       <div class="wrap get">
         <div>
           <h2>Get RecordPro</h2>
-          <p>Releases are signed and notarized, and the app updates itself. A sample shop database is built in.</p>
-          <a class="btn primary" href="https://github.com/adenijiayocharles/recordpro/releases/latest">Download for macOS</a>
+          <p data-mac="Releases are signed and notarized, and the app updates itself. A sample shop database is built in." data-win="The app updates itself. The installer is not code-signed yet, so SmartScreen warns about it: choose More info, then Run anyway. A sample shop database is built in.">The app updates itself and has a sample shop database built in. macOS releases are signed and notarized. The Windows installer is not code-signed yet, so SmartScreen warns about it.</p>
+          <a class="btn primary" data-download="main" href="https://github.com/adenijiayocharles/recordpro/releases/latest">Download</a>
         </div>
         <div>
           <pre><b># or build from source (needs Node.js, pnpm and Rust)</b>
@@ -120,5 +132,6 @@ pnpm tauri dev</pre>
     </div>
   </footer>
   <script src="tabs.js"></script>
+  <script src="platform.js"></script>
 </body>
 </html>
